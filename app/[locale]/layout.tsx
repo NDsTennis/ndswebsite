@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/footer";
 import { Nav } from "@/components/layout/nav";
 import { StickyMobileCta } from "@/components/layout/sticky-mobile-cta";
-import { contactConfig, siteConfig, socialLinks } from "@/content/site";
+import { contactConfig, legalConfig, siteConfig, socialLinks } from "@/content/site";
 import { locales } from "@/content/types";
 import { getDictionary, hasLocale } from "@/lib/i18n/get-dictionary";
 import { fraunces, inter } from "@/lib/fonts";
@@ -70,6 +70,13 @@ export default async function LocaleLayout({ children, params }: Props) {
     url: `${siteConfig.siteUrl}/${locale}`,
     email: contactConfig.email,
     image: `${siteConfig.siteUrl}/images/nds/andy-portrait.jpg`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: legalConfig.street,
+      postalCode: "50933",
+      addressLocality: "Köln",
+      addressCountry: "DE",
+    },
     areaServed: [
       { "@type": "City", name: "Köln" },
       { "@type": "City", name: "Bonn" },

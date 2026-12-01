@@ -1,24 +1,22 @@
 /**
- * Impressum and privacy policy (DE + EN).
- *
- * Business details come from `legalConfig` in content/site.ts. Missing
- * values render as "wird ergänzt" — nothing is invented. Have both texts
- * checked legally once the postal address is filled in.
+ * Impressum and privacy policy (DE + EN), as provided by the owner.
+ * Business details come from `legalConfig` in content/site.ts.
  */
-import { contactConfig, legalConfig, siteConfig } from "./site";
+import { contactConfig, legalConfig } from "./site";
 import type { LegalDictionary, Locale } from "./types";
 
 const UPDATED = { de: "Stand: Dezember 2026", en: "Last updated: December 2026" };
 
-function value(text: string, locale: Locale) {
-  return text || (locale === "de" ? "[wird ergänzt]" : "[to be added]");
-}
+const providers = [
+  "IONOS: https://www.ionos.de/terms-gtc/datenschutzerklaerung",
+  "Vercel: https://vercel.com/legal/privacy-policy",
+  "Supabase: https://supabase.com/privacy",
+];
 
 function address(locale: Locale): string[] {
   return [
-    legalConfig.name,
-    value(legalConfig.street, locale),
-    value(legalConfig.postalCodeCity, locale),
+    legalConfig.street,
+    legalConfig.postalCodeCity,
     locale === "de" ? "Deutschland" : "Germany",
   ];
 }
@@ -29,37 +27,30 @@ export function impressum(locale: Locale): LegalDictionary {
   if (locale === "en") {
     return {
       title: "Legal notice",
-      description: `Legal notice for ${siteConfig.brand} – personal tennis coaching with ${siteConfig.publicName}.`,
+      description: `Legal notice for ${legalConfig.businessName} – personal tennis coaching in Cologne and Bonn.`,
       updated: UPDATED.en,
       sections: [
-        { heading: "Information pursuant to § 5 DDG", paragraphs: address("en") },
         {
-          heading: "Contact",
-          paragraphs: [`Email: ${email}`, "Phone and WhatsApp details are provided on request."],
+          heading: "Information pursuant to § 5 DDG",
+          paragraphs: [legalConfig.businessName, `Operator: ${legalConfig.name}`, ...address("en")],
         },
-        ...(legalConfig.vatId
-          ? [{ heading: "VAT ID", paragraphs: [`VAT identification number pursuant to § 27a UStG: ${legalConfig.vatId}`] }]
-          : []),
+        { heading: "Contact", paragraphs: [`Email: ${email}`] },
         {
-          heading: "Responsible for content pursuant to § 18 (2) MStV",
-          paragraphs: [`${legalConfig.name}, address as above.`],
-        },
-        {
-          heading: "Consumer dispute resolution",
+          heading: "Liability for content",
           paragraphs: [
-            "I am neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.",
+            "The content of this website has been created with the greatest possible care. However, no guarantee is given for the accuracy, completeness and timeliness of the information provided.",
           ],
         },
         {
-          heading: "Liability for content and links",
+          heading: "Liability for external links",
           paragraphs: [
-            "The content of this website has been prepared with great care. No guarantee can be given for its accuracy, completeness or timeliness. The operators of linked external websites are solely responsible for their content. Infringing content will be removed as soon as it becomes known.",
+            "This website may contain links to external third-party websites. We have no influence on their content. The respective provider or operator is always responsible for the content of linked pages.",
           ],
         },
         {
-          heading: "Copyright and image rights",
+          heading: "Copyright",
           paragraphs: [
-            `Texts and photographs on this website are owned by ${siteConfig.publicName} or used with the permission of the rights holders. People shown in photographs have consented to publication. Any use beyond private viewing requires prior written consent.`,
+            "The content and works created by the operator on this website are subject to German copyright law. Any reproduction, editing or distribution beyond the limits of copyright law requires the prior written consent of the respective rights holder.",
           ],
         },
       ],
@@ -68,37 +59,30 @@ export function impressum(locale: Locale): LegalDictionary {
 
   return {
     title: "Impressum",
-    description: `Impressum von ${siteConfig.brand} – Personal Tennis Coaching mit ${siteConfig.publicName} in Köln und Bonn.`,
+    description: `Impressum von ${legalConfig.businessName} – Personal Tennis Coaching mit Andy Dumitrescu in Köln und Bonn.`,
     updated: UPDATED.de,
     sections: [
-      { heading: "Angaben gemäß § 5 DDG", paragraphs: address("de") },
       {
-        heading: "Kontakt",
-        paragraphs: [`E-Mail: ${email}`, "Telefon und WhatsApp auf Anfrage."],
+        heading: "Angaben gemäß § 5 DDG",
+        paragraphs: [legalConfig.businessName, `Betreiber: ${legalConfig.name}`, ...address("de")],
       },
-      ...(legalConfig.vatId
-        ? [{ heading: "Umsatzsteuer", paragraphs: [`Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: ${legalConfig.vatId}`] }]
-        : []),
+      { heading: "Kontakt", paragraphs: [`E-Mail: ${email}`] },
       {
-        heading: "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
-        paragraphs: [`${legalConfig.name}, Anschrift wie oben.`],
-      },
-      {
-        heading: "Verbraucherstreitbeilegung",
+        heading: "Haftung für Inhalte",
         paragraphs: [
-          "Ich bin nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
+          "Die Inhalte dieser Website wurden mit größtmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der bereitgestellten Informationen wird jedoch keine Gewähr übernommen.",
         ],
       },
       {
-        heading: "Haftung für Inhalte und Links",
+        heading: "Haftung für externe Links",
         paragraphs: [
-          "Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität kann jedoch keine Gewähr übernommen werden. Für Inhalte verlinkter externer Seiten sind ausschließlich deren Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden entsprechende Inhalte umgehend entfernt.",
+          "Diese Website kann Links zu externen Websites Dritter enthalten. Auf deren Inhalte haben wir keinen Einfluss. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.",
         ],
       },
       {
-        heading: "Urheber- und Bildrechte",
+        heading: "Urheberrecht",
         paragraphs: [
-          `Texte und Fotos auf dieser Website stammen von ${siteConfig.publicName} oder werden mit Erlaubnis der Rechteinhaber verwendet. Abgebildete Personen haben der Veröffentlichung zugestimmt. Eine Nutzung über die private Ansicht hinaus bedarf der vorherigen schriftlichen Zustimmung.`,
+          "Die durch den Betreiber erstellten Inhalte und Werke auf dieser Website unterliegen dem deutschen Urheberrecht. Eine Vervielfältigung, Bearbeitung oder Verbreitung außerhalb der Grenzen des Urheberrechts bedarf der vorherigen schriftlichen Zustimmung des jeweiligen Rechteinhabers.",
         ],
       },
     ],
@@ -107,62 +91,107 @@ export function impressum(locale: Locale): LegalDictionary {
 
 export function datenschutz(locale: Locale): LegalDictionary {
   const email = contactConfig.email;
-  const controller = [...address(locale), `${locale === "de" ? "E-Mail" : "Email"}: ${email}`];
+  const controller = [legalConfig.name, legalConfig.businessName, ...address(locale)];
 
   if (locale === "en") {
     return {
       title: "Privacy policy",
-      description: `How ${siteConfig.brand} processes personal data on nds-game.com.`,
+      description: `How ${legalConfig.businessName} processes personal data on nds-game.com.`,
       updated: UPDATED.en,
       sections: [
-        { heading: "1. Controller", paragraphs: controller },
         {
-          heading: "2. In short",
+          heading: "1. Controller",
           paragraphs: [
-            "This website uses no analytics, no tracking and no marketing cookies. Fonts are served from our own server; no connection to Google or other font providers is made. Personal data is only processed when you send it to us via a form or when it is technically necessary to deliver the website.",
+            "The controller responsible for processing personal data on this website is:",
+            ...controller,
+            `Email: ${email}`,
           ],
         },
         {
-          heading: "3. Hosting and server log files",
+          heading: "2. General information on data processing",
           paragraphs: [
-            "The website is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA. When you visit, technically necessary data is processed (IP address, date and time, page requested, browser type) to deliver the website securely. Legal basis: Art. 6 (1) (f) GDPR. Data may be transferred to the USA; Vercel is certified under the EU-US Data Privacy Framework and standard contractual clauses apply.",
+            "Protecting your personal data is important to us. We process personal data confidentially and in accordance with the applicable data protection regulations, in particular the General Data Protection Regulation (GDPR).",
+            "This privacy policy explains which data is processed when you visit our website and use its features.",
           ],
         },
         {
-          heading: "4. Contact form and training enquiries",
+          heading: "3. Hosting and technical service providers",
           paragraphs: [
-            "If you use the contact form, we process your name, email address, optionally your phone number, the type of enquiry and your message in order to answer your enquiry. Legal basis: Art. 6 (1) (b) GDPR (pre-contractual measures) and Art. 6 (1) (f) GDPR (legitimate interest in answering enquiries).",
-            "The data is stored with Supabase Inc. (database hosted in the EU, region Ireland). Enquiries are deleted once they are no longer needed, unless statutory retention periods apply.",
+            "The following service providers are used to operate the website:",
+            "IONOS is used for domain registration and domain management.",
+            "Vercel provides and hosts the website. When the website is accessed, technical access data may be processed, in particular IP addresses, times and information about the browser used.",
+            "Supabase is used as a database service. Information from contact forms and reviews in particular may be stored and processed there.",
+            "Processing takes place for the technical provision, administration and functionality of the website. The legal basis is Art. 6 (1) (f) GDPR (legitimate interest in a secure and functional website) and, where applicable, Art. 6 (1) (b) GDPR.",
+            "Further information on the providers' privacy policies:",
+            ...providers,
           ],
         },
         {
-          heading: "5. Reviews",
+          heading: "4. Server log files",
           paragraphs: [
-            "If you submit a review, we process the name you enter, your star rating and your text. Every review is checked before publication. Publication is based on your consent (Art. 6 (1) (a) GDPR), which you can withdraw at any time by email — the review will then be removed. Please use only a first name or initials if you do not want to be identifiable.",
+            "When you visit our website, technical information may be recorded automatically, in particular: IP address, date and time of access, pages accessed, browser type and version, operating system used and referrer URL.",
+            "This data is used for the technical provision, security and error analysis of the website. The legal basis is Art. 6 (1) (f) GDPR.",
           ],
         },
         {
-          heading: "6. Contact by email or WhatsApp",
+          heading: "5. Contact form",
           paragraphs: [
-            "If you contact us by email or WhatsApp, we process your details to handle your request. WhatsApp is a service of WhatsApp Ireland Ltd. (Meta), whose privacy terms also apply. Using it is voluntary; the contact form and email are available as alternatives.",
+            "You can contact us via a contact form on our website. The following data may be processed: name, email address, content of the message and any other information provided voluntarily.",
+            "The data is used exclusively to process the enquiry and for subsequent communication. The legal basis is Art. 6 (1) (b) GDPR if the enquiry is aimed at entering into a contract, otherwise Art. 6 (1) (f) GDPR.",
+            "The data is deleted once the enquiry has been fully processed, unless statutory retention obligations or other legitimate reasons require further storage.",
           ],
         },
         {
-          heading: "7. Cookies",
+          heading: "6. Reviews",
           paragraphs: [
-            "The public website sets no cookies. Only the password-protected admin area uses a technically necessary session cookie.",
+            "Visitors can submit reviews of the tennis lessons and training services offered on our website. The following data may be processed: name or chosen username, review text, star rating and time of submission.",
+            "Submitted reviews are checked first and only published after approval by the operator. The information is used to manage and display reviews on the website.",
+            "The legal basis is Art. 6 (1) (a) GDPR where consent has been obtained. Consent can be withdrawn at any time with effect for the future. Personal information is only published within the scope of the consent given.",
           ],
         },
         {
-          heading: "8. Your rights",
+          heading: "7. Cookies and tracking",
           paragraphs: [
-            "You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object (Art. 21). You can withdraw consent at any time (Art. 7 (3) GDPR). A short email is enough.",
-            "You may also lodge a complaint with a supervisory authority, e.g. the State Commissioner for Data Protection and Freedom of Information of North Rhine-Westphalia (LDI NRW).",
+            "Our website does not use any analytics or tracking services to evaluate user behaviour. No tracking cookies are used and no personal data is collected for advertising or analytics purposes.",
+            "Technically necessary cookies or similar technologies may be used where they are required for the operation and basic functions of the website.",
           ],
         },
         {
-          heading: "9. Encryption",
-          paragraphs: ["This website uses TLS encryption (recognisable by “https://” in the address bar)."],
+          heading: "8. Disclosure of data",
+          paragraphs: [
+            "Personal data is only passed on to third parties if this is necessary for the technical operation of the website, if there is a legal obligation or if another legal basis applies. The technical service providers used include in particular Vercel and Supabase.",
+          ],
+        },
+        {
+          heading: "9. Storage period",
+          paragraphs: [
+            "Personal data is only stored for as long as necessary for the respective purpose. Once the purpose no longer applies, the data is deleted unless statutory retention obligations or other legal reasons prevent this.",
+          ],
+        },
+        {
+          heading: "10. Your rights",
+          paragraphs: [
+            "Under the GDPR you have in particular the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20), objection to certain processing (Art. 21) and withdrawal of consent given (Art. 7 (3) GDPR).",
+            `To exercise your rights, you can contact us at any time at: ${email}`,
+          ],
+        },
+        {
+          heading: "11. Right to lodge a complaint",
+          paragraphs: [
+            "You have the right to lodge a complaint with a competent data protection supervisory authority about the processing of your personal data.",
+          ],
+        },
+        {
+          heading: "12. Data security",
+          paragraphs: [
+            "We take appropriate technical and organisational measures to protect personal data against loss, manipulation, unauthorised access or other unlawful processing.",
+          ],
+        },
+        {
+          heading: "13. Changes to this privacy policy",
+          paragraphs: [
+            "We reserve the right to adapt this privacy policy if technical circumstances, website features or legal requirements change.",
+          ],
         },
       ],
     };
@@ -170,57 +199,102 @@ export function datenschutz(locale: Locale): LegalDictionary {
 
   return {
     title: "Datenschutzerklärung",
-    description: `Wie ${siteConfig.brand} auf nds-game.com personenbezogene Daten verarbeitet.`,
+    description: `Wie ${legalConfig.businessName} auf nds-game.com personenbezogene Daten verarbeitet.`,
     updated: UPDATED.de,
     sections: [
-      { heading: "1. Verantwortlicher", paragraphs: controller },
       {
-        heading: "2. Das Wichtigste in Kürze",
+        heading: "1. Verantwortlicher",
         paragraphs: [
-          "Diese Website verwendet keine Analyse-Tools, kein Tracking und keine Marketing-Cookies. Schriftarten werden vom eigenen Server geladen; es wird keine Verbindung zu Google oder anderen Schriftanbietern aufgebaut. Personenbezogene Daten werden nur verarbeitet, wenn du sie uns über ein Formular schickst oder wenn es für die technische Bereitstellung der Website nötig ist.",
+          "Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:",
+          ...controller,
+          `E-Mail: ${email}`,
         ],
       },
       {
-        heading: "3. Hosting und Server-Logfiles",
+        heading: "2. Allgemeine Hinweise zur Datenverarbeitung",
         paragraphs: [
-          "Die Website wird bei Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA gehostet. Beim Aufruf werden technisch notwendige Daten verarbeitet (IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp), um die Website sicher bereitzustellen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Eine Übermittlung in die USA ist möglich; Vercel ist nach dem EU-US Data Privacy Framework zertifiziert, zusätzlich gelten Standardvertragsklauseln.",
+          "Der Schutz deiner personenbezogenen Daten ist uns wichtig. Wir verarbeiten personenbezogene Daten vertraulich und entsprechend den geltenden Datenschutzvorschriften, insbesondere der Datenschutz-Grundverordnung (DSGVO).",
+          "Diese Datenschutzerklärung informiert darüber, welche Daten beim Besuch unserer Website und bei der Nutzung unserer Funktionen verarbeitet werden.",
         ],
       },
       {
-        heading: "4. Kontaktformular und Trainingsanfragen",
+        heading: "3. Hosting und technische Dienstleister",
         paragraphs: [
-          "Wenn du das Kontaktformular nutzt, verarbeiten wir Name, E-Mail-Adresse, optional Telefonnummer, Anfrageart und Nachricht, um deine Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) sowie Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).",
-          "Die Daten werden bei Supabase Inc. gespeichert (Datenbank in der EU, Region Irland). Anfragen werden gelöscht, sobald sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.",
+          "Für den Betrieb der Website werden folgende Dienstleister eingesetzt:",
+          "IONOS wird für die Domainregistrierung und Domainverwaltung eingesetzt.",
+          "Vercel: Die Website wird über Vercel bereitgestellt und gehostet. Beim Aufruf der Website können technische Zugriffsdaten, insbesondere IP-Adressen, Zeitpunkte und Informationen zum verwendeten Browser, verarbeitet werden.",
+          "Supabase wird als Datenbankdienst eingesetzt. Dort können insbesondere Informationen aus Kontaktformularen und Bewertungen gespeichert und verarbeitet werden.",
+          "Die Verarbeitung erfolgt zur technischen Bereitstellung, Verwaltung und Funktionalität der Website. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und funktionsfähigen Internetauftritt) sowie gegebenenfalls Art. 6 Abs. 1 lit. b DSGVO.",
+          "Weitere Informationen zu den Datenschutzbestimmungen der Dienstleister:",
+          ...providers,
         ],
       },
       {
-        heading: "5. Bewertungen",
+        heading: "4. Server-Log-Dateien",
         paragraphs: [
-          "Wenn du eine Bewertung abgibst, verarbeiten wir den angegebenen Namen, die Sternebewertung und deinen Text. Jede Bewertung wird vor der Veröffentlichung geprüft. Die Veröffentlichung beruht auf deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du jederzeit per E-Mail widerrufen kannst – die Bewertung wird dann entfernt. Verwende nur Vorname oder Initialen, wenn du nicht erkennbar sein möchtest.",
+          "Beim Besuch unserer Website können automatisch technische Informationen erfasst werden. Hierzu gehören insbesondere: IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seiten, Browsertyp und Browserversion, verwendetes Betriebssystem und Referrer-URL.",
+          "Diese Daten dienen der technischen Bereitstellung, Sicherheit und Fehleranalyse der Website. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.",
         ],
       },
       {
-        heading: "6. Kontakt per E-Mail oder WhatsApp",
+        heading: "5. Kontaktformular",
         paragraphs: [
-          "Wenn du uns per E-Mail oder WhatsApp schreibst, verarbeiten wir deine Angaben zur Bearbeitung deines Anliegens. WhatsApp ist ein Dienst der WhatsApp Ireland Ltd. (Meta); es gelten zusätzlich deren Datenschutzbestimmungen. Die Nutzung ist freiwillig – Kontaktformular und E-Mail stehen als Alternative bereit.",
+          "Auf unserer Website besteht die Möglichkeit, über ein Kontaktformular mit uns in Verbindung zu treten. Dabei können folgende Daten verarbeitet werden: Name, E-Mail-Adresse, Inhalt der Nachricht und weitere freiwillig angegebene Informationen.",
+          "Die Daten werden ausschließlich zur Bearbeitung der Anfrage und zur anschließenden Kommunikation verwendet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern die Anfrage auf die Anbahnung eines Vertrags gerichtet ist, ansonsten Art. 6 Abs. 1 lit. f DSGVO.",
+          "Die Daten werden gelöscht, sobald die Anfrage abschließend bearbeitet wurde und keine gesetzlichen Aufbewahrungspflichten oder sonstigen berechtigten Gründe für eine weitere Speicherung bestehen.",
         ],
       },
       {
-        heading: "7. Cookies",
+        heading: "6. Bewertungen",
         paragraphs: [
-          "Die öffentliche Website setzt keine Cookies. Nur der passwortgeschützte Verwaltungsbereich verwendet ein technisch notwendiges Sitzungs-Cookie.",
+          "Auf unserer Website können Besucher Bewertungen zu den angebotenen Tennisstunden und Trainingsleistungen abgeben. Dabei können folgende Daten verarbeitet werden: Name oder angegebener Nutzername, Bewertungstext, Sternebewertung beziehungsweise Bewertungspunkte und Zeitpunkt der Abgabe.",
+          "Prüfung und Veröffentlichung: Eingereichte Bewertungen werden zunächst geprüft. Eine Veröffentlichung erfolgt erst nach entsprechender Freigabe durch den Betreiber. Die Angaben werden zur Verwaltung und Darstellung der Bewertungen auf der Website verwendet.",
+          "Rechtsgrundlage für die Verarbeitung ist Art. 6 Abs. 1 lit. a DSGVO, sofern eine entsprechende Einwilligung eingeholt wird. Eine erteilte Einwilligung kann jederzeit mit Wirkung für die Zukunft widerrufen werden. Personenbezogene Angaben werden nur im Rahmen der hierfür vorgesehenen Einwilligung veröffentlicht.",
         ],
       },
       {
-        heading: "8. Deine Rechte",
+        heading: "7. Cookies und Tracking",
         paragraphs: [
-          "Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Eine Einwilligung kannst du jederzeit widerrufen (Art. 7 Abs. 3 DSGVO). Eine kurze E-Mail genügt.",
-          "Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW).",
+          "Unsere Website verwendet keine Analyse- oder Tracking-Dienste zur Auswertung des Nutzerverhaltens. Es werden keine Tracking-Cookies eingesetzt und keine personenbezogenen Daten zu Werbe- oder Analysezwecken gesammelt.",
+          "Technisch notwendige Cookies oder vergleichbare Technologien können eingesetzt werden, sofern diese für den Betrieb und die grundlegenden Funktionen der Website erforderlich sind.",
         ],
       },
       {
-        heading: "9. Verschlüsselung",
-        paragraphs: ["Diese Website nutzt TLS-Verschlüsselung (erkennbar an „https://“ in der Adresszeile)."],
+        heading: "8. Weitergabe von Daten",
+        paragraphs: [
+          "Personenbezogene Daten werden nur dann an Dritte weitergegeben, wenn dies für den technischen Betrieb der Website erforderlich ist, eine gesetzliche Verpflichtung besteht oder eine entsprechende Rechtsgrundlage vorliegt. Zu den eingesetzten technischen Dienstleistern gehören insbesondere Vercel und Supabase.",
+        ],
+      },
+      {
+        heading: "9. Speicherdauer",
+        paragraphs: [
+          "Personenbezogene Daten werden nur so lange gespeichert, wie dies für den jeweiligen Verarbeitungszweck erforderlich ist. Nach Wegfall des Verarbeitungszwecks werden die Daten gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten oder sonstigen rechtlichen Gründe entgegenstehen.",
+        ],
+      },
+      {
+        heading: "10. Deine Rechte",
+        paragraphs: [
+          "Du hast nach der DSGVO insbesondere folgende Rechte: Auskunft über deine gespeicherten personenbezogenen Daten (Art. 15 DSGVO), Berichtigung unrichtiger Daten (Art. 16 DSGVO), Löschung deiner personenbezogenen Daten (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO), Widerspruch gegen bestimmte Verarbeitungen (Art. 21 DSGVO) und Widerruf erteilter Einwilligungen (Art. 7 Abs. 3 DSGVO).",
+          `Zur Ausübung deiner Rechte kannst du dich jederzeit an folgende E-Mail-Adresse wenden: ${email}`,
+        ],
+      },
+      {
+        heading: "11. Beschwerderecht",
+        paragraphs: [
+          "Du hast das Recht, dich bei einer zuständigen Datenschutzaufsichtsbehörde über die Verarbeitung deiner personenbezogenen Daten zu beschweren.",
+        ],
+      },
+      {
+        heading: "12. Datensicherheit",
+        paragraphs: [
+          "Wir treffen angemessene technische und organisatorische Maßnahmen, um personenbezogene Daten vor Verlust, Manipulation, unberechtigtem Zugriff oder sonstiger unrechtmäßiger Verarbeitung zu schützen.",
+        ],
+      },
+      {
+        heading: "13. Änderungen dieser Datenschutzerklärung",
+        paragraphs: [
+          "Wir behalten uns vor, diese Datenschutzerklärung anzupassen, wenn sich technische Gegebenheiten, Funktionen der Website oder gesetzliche Anforderungen ändern.",
+        ],
       },
     ],
   };

@@ -48,17 +48,10 @@ export const socialLinks = {
   instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "",
 } as const;
 
-/**
- * Legal / business details shown in the Impressum, privacy policy and
- * structured data. Leave a field empty until it is confirmed — empty fields
- * render a visible "wird ergänzt" note instead of invented data.
- *
- * OWNER TODO: fill in the postal address (required by § 5 DDG).
- */
+/** Legal / business details for Impressum, privacy policy and structured data. */
 export const legalConfig = {
-  name: siteConfig.legalName,
-  street: process.env.NEXT_PUBLIC_LEGAL_STREET ?? "",
-  postalCodeCity: process.env.NEXT_PUBLIC_LEGAL_CITY ?? "",
-  vatId: process.env.NEXT_PUBLIC_LEGAL_VAT_ID ?? "",
-  region: "Köln & Bonn",
+  businessName: "NDS Game",
+  name: "Andreeas Vlad Dumitrescu",
+  street: "Veit-Stoß-Str. 18a",
+  postalCodeCity: "50933 Köln",
 } as const;
