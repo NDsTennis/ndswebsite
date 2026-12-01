@@ -80,6 +80,8 @@ export interface ReviewsDictionary {
   formMessagePlaceholder: string;
   formSubmit: string;
   formPendingNotice: string;
+  formPrivacyPrefix: string;
+  formPrivacyLinkLabel: string;
   formSuccessHeading: string;
   formSuccessBody: string;
   formErrorBody: string;
@@ -125,11 +127,24 @@ export interface FooterDictionary {
   rights: string;
 }
 
+export interface LegalSection {
+  heading: string;
+  paragraphs: string[];
+}
+
 export interface LegalDictionary {
   title: string;
-  intro: string;
-  pendingNotice: string;
+  description: string;
+  updated: string;
+  sections: LegalSection[];
 }
+
+export interface FaqDictionary {
+  eyebrow: string;
+  heading: string;
+  items: Array<{ question: string; answer: string }>;
+}
+
 
 export interface StickyCtaDictionary {
   label: string;
@@ -156,4 +171,5 @@ export interface Dictionary {
     datenschutz: LegalDictionary;
   };
   stickyCta: StickyCtaDictionary;
+  faq: FaqDictionary;
 }

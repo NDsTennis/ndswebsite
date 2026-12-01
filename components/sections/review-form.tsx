@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { submitReview, type ReviewFormState } from "@/actions/reviews";
 import { StarRatingInput } from "@/components/ui/star-rating";
@@ -63,7 +64,13 @@ export function ReviewForm({ dict, locale }: { dict: Dictionary; locale: Locale 
         />
       </div>
 
-      <p className="text-xs text-ink/50">{dict.reviews.formPendingNotice}</p>
+      <p className="text-xs text-ink/50">
+        {dict.reviews.formPendingNotice} {dict.reviews.formPrivacyPrefix}
+        <Link href={`/${locale}/datenschutz`} className="underline underline-offset-2 hover:text-ink">
+          {dict.reviews.formPrivacyLinkLabel}
+        </Link>
+        .
+      </p>
 
       {state.status === "error" && (
         <p className="text-sm text-red-700" role="alert">

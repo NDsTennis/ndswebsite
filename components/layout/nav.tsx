@@ -7,11 +7,11 @@ import type { Dictionary, Locale } from "@/content/types";
 
 export function Nav({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const links = [
-    { href: `#${sectionIds.about}`, label: dict.nav.about },
-    { href: `#${sectionIds.experience}`, label: dict.nav.experience },
-    { href: `#${sectionIds.training}`, label: dict.nav.training },
-    { href: `#${sectionIds.reviews}`, label: dict.nav.reviews },
-    { href: `#${sectionIds.contact}`, label: dict.nav.contact },
+    { href: `/${locale}#${sectionIds.about}`, label: dict.nav.about },
+    { href: `/${locale}#${sectionIds.experience}`, label: dict.nav.experience },
+    { href: `/${locale}#${sectionIds.training}`, label: dict.nav.training },
+    { href: `/${locale}#${sectionIds.reviews}`, label: dict.nav.reviews },
+    { href: `/${locale}#${sectionIds.contact}`, label: dict.nav.contact },
   ];
 
   return (
@@ -42,7 +42,7 @@ export function Nav({ dict, locale }: { dict: Dictionary; locale: Locale }) {
         <div className="hidden items-center gap-6 lg:flex">
           <LanguageSwitcher locale={locale} label={dict.nav.languageLabel} />
           <a
-            href={`#${sectionIds.contact}`}
+            href={`/${locale}#${sectionIds.contact}`}
             className="inline-flex items-center justify-center rounded-full bg-lime px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-lime/90"
           >
             {dict.nav.cta}
@@ -52,7 +52,7 @@ export function Nav({ dict, locale }: { dict: Dictionary; locale: Locale }) {
         <MobileMenu
           links={links}
           ctaLabel={dict.nav.cta}
-          ctaHref={`#${sectionIds.contact}`}
+          ctaHref={`/${locale}#${sectionIds.contact}`}
           locale={locale}
           languageLabel={dict.nav.languageLabel}
         />

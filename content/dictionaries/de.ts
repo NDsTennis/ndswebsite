@@ -1,3 +1,4 @@
+import { datenschutz, impressum } from "../legal";
 import type { Dictionary } from "../types";
 
 export const de: Dictionary = {
@@ -127,13 +128,13 @@ export const de: Dictionary = {
       "Training, Wettkampf und gemeinsame Momente auf dem Platz – ein Einblick in Andys Arbeit mit Spielerinnen und Spielern.",
     items: [
       { src: "/images/nds/andy-portrait.jpg", alt: "Andy Dumitrescu auf dem Tennisplatz" },
-      { src: "/images/nds/trophy-event.jpg", alt: "Andy Dumitrescu bei einem Tennisevent" },
-      { src: "/images/nds/backhand-action.jpg", alt: "Tennisspieler beim Rückhandschlag" },
-      { src: "/images/nds/forehand-action.jpg", alt: "Tennisspieler beim Aufschlag auf Sand" },
+      { src: "/images/nds/trophy-event.jpg", alt: "Andy Dumitrescu bei der Tennis-Trophy 2024" },
+      { src: "/images/nds/backhand-action.jpg", alt: "Tennisspieler in der Ausholbewegung auf Sand" },
+      { src: "/images/nds/forehand-action.jpg", alt: "Aufschlag auf einem Sandplatz" },
       { src: "/images/nds/group-camp.jpg", alt: "Tenniscamp mit Kindern und Jugendlichen" },
       { src: "/images/nds/junior-training.jpg", alt: "Kindertraining auf dem Tennisplatz" },
       { src: "/images/nds/junior-trophy.jpg", alt: "Junger Tennisspieler mit Pokal" },
-      { src: "/images/nds/team-indoor.jpg", alt: "Tennisteam in der Halle" },
+      { src: "/images/nds/team-indoor.jpg", alt: "Andy Dumitrescu mit einer Jugendmannschaft in der Tennishalle" },
     ],
   },
   reviews: {
@@ -156,6 +157,8 @@ export const de: Dictionary = {
     formSubmit: "Bewertung absenden",
     formPendingNotice:
       "Neue Bewertungen werden vor der Veröffentlichung geprüft.",
+    formPrivacyPrefix: "Mit dem Absenden stimmst du der Veröffentlichung von Name und Bewertung zu. Mehr in der ",
+    formPrivacyLinkLabel: "Datenschutzerklärung",
     formSuccessHeading: "Danke für deine Bewertung!",
     formSuccessBody: "Sie wird nach kurzer Prüfung veröffentlicht.",
     formErrorBody:
@@ -208,21 +211,52 @@ export const de: Dictionary = {
     rights: "Alle Rechte vorbehalten.",
   },
   legal: {
-    impressum: {
-      title: "Impressum",
-      intro: "Angaben gemäß § 5 TMG folgen in Kürze.",
-      pendingNotice:
-        "Diese Seite wird aktualisiert, sobald alle rechtlich erforderlichen Angaben (Anschrift, Kontakt, ggf. Umsatzsteuer-ID) vorliegen.",
-    },
-    datenschutz: {
-      title: "Datenschutz",
-      intro: "Die vollständige Datenschutzerklärung folgt in Kürze.",
-      pendingNotice:
-        "Diese Seite wird ergänzt, sobald alle Angaben zur Datenverarbeitung final abgestimmt sind.",
-    },
+    impressum: impressum("de"),
+    datenschutz: datenschutz("de"),
   },
   stickyCta: {
     label: "Training anfragen",
     whatsapp: "WhatsApp",
+  },
+  faq: {
+    eyebrow: "FAQ",
+    heading: "Häufige Fragen",
+    items: [
+      {
+        question: "Wo findet das Training statt?",
+        answer:
+          "Auf Vereinsanlagen in Köln und Bonn. Den passenden Platz stimmen wir nach deiner Anfrage gemeinsam ab – je nach Wohnort, Zeiten und Trainingsformat.",
+      },
+      {
+        question: "Was kostet eine Trainingsstunde?",
+        answer:
+          "Es gibt bewusst keine feste Preisliste. Der Preis hängt von Format, Gruppengröße, Häufigkeit und Platzkosten ab. Nach deiner Anfrage bekommst du ein konkretes, individuelles Angebot.",
+      },
+      {
+        question: "Für wen ist das Training geeignet?",
+        answer:
+          "Für Kinder ab etwa vier Jahren, Jugendliche, Erwachsene und Senioren – vom ersten Schlag bis zum Turnierspieler. Das Training wird an Alter, Niveau und Ziel angepasst.",
+      },
+      {
+        question: "Wie läuft die erste Stunde ab?",
+        answer:
+          "Zuerst schauen wir uns dein Spiel an: Technik, Bewegung und Ziele. Daraus entsteht ein klarer Plan, an dem wir ab der ersten Stunde gezielt arbeiten.",
+      },
+      {
+        question: "Gibt es Training auch im Winter?",
+        answer:
+          "Ja. Im Sommer wird draußen auf Sand trainiert, im Winter in der Halle. Zusätzlich gibt es Feriencamps und Intensivtraining.",
+      },
+      {
+        question: "Was muss ich mitbringen?",
+        answer:
+          "Sportkleidung, Tennisschuhe (für Sand bzw. Halle) und Wasser.",
+      },
+      {
+        question: "Können Vereine Andy anfragen?",
+        answer:
+          "Ja. Für Mannschaftstraining, Jugendprogramme, Camps oder Trainerunterstützung einfach im Formular „Vereinsanfrage“ wählen.",
+      },
+    ],
   },
 };

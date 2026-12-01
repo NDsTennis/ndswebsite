@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { AboutSection } from "@/components/sections/about-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { HeroSection } from "@/components/sections/hero-section";
+import { FaqSection } from "@/components/sections/faq-section";
 import { GallerySection } from "@/components/sections/gallery-section";
 import { ReviewsSection } from "@/components/sections/reviews-section";
 import { TrainingSection } from "@/components/sections/training-section";
@@ -27,6 +28,7 @@ export default async function HomePage({ params }: Props) {
       <TrainingSection dict={dict} />
       <GallerySection dict={dict} />
       <ReviewsSection dict={dict} />
+      <FaqSection dict={dict} />
       <ContactSection dict={dict} />
     </>
   );

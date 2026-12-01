@@ -14,9 +14,9 @@ export function HeroSection({ dict }: { dict: Dictionary }) {
   const slogan = heroSlogan[dict.locale];
 
   return (
-    <section className="hero-section relative overflow-hidden bg-green text-cream">
+    <section className="hero-section relative flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden bg-green text-cream">
       <CourtBuild />
-      <Container className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-28">
+      <Container className="grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-20">
         <div className="relative z-10 flex flex-col gap-7">
           <span className="text-xs font-semibold uppercase tracking-[0.25em] text-lime">
             {dict.hero.eyebrow}
@@ -35,10 +35,10 @@ export function HeroSection({ dict }: { dict: Dictionary }) {
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
-            <Button href={`#${sectionIds.contact}`} variant="primary">
+            <Button href={`/${dict.locale}#${sectionIds.contact}`} variant="primary">
               {dict.hero.ctaPrimary}
             </Button>
-            <Button href={`#${sectionIds.about}`} variant="ghost-on-dark">
+            <Button href={`/${dict.locale}#${sectionIds.about}`} variant="ghost-on-dark">
               {dict.hero.ctaSecondary}
             </Button>
           </div>
@@ -55,7 +55,7 @@ export function HeroSection({ dict }: { dict: Dictionary }) {
           </dl>
         </div>
 
-        <ParallaxFrame className="w-full max-w-sm lg:max-w-md lg:justify-self-end">
+        <ParallaxFrame className="mx-auto w-full max-w-sm lg:mx-0 lg:max-w-md lg:justify-self-end">
           <Photo
             src="/images/nds/andy-portrait.jpg"
             alt={dict.hero.name}

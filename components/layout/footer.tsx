@@ -7,10 +7,10 @@ export function Footer({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const year = new Date().getFullYear();
 
   const links = [
-    { href: `#${sectionIds.about}`, label: dict.nav.about },
-    { href: `#${sectionIds.training}`, label: dict.nav.training },
-    { href: `#${sectionIds.reviews}`, label: dict.nav.reviews },
-    { href: `#${sectionIds.contact}`, label: dict.nav.contact },
+    { href: `/${locale}#${sectionIds.about}`, label: dict.nav.about },
+    { href: `/${locale}#${sectionIds.training}`, label: dict.nav.training },
+    { href: `/${locale}#${sectionIds.reviews}`, label: dict.nav.reviews },
+    { href: `/${locale}#${sectionIds.contact}`, label: dict.nav.contact },
   ];
 
   return (

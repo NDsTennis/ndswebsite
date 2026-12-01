@@ -7,7 +7,7 @@ export function StickyMobileCta({ dict }: { dict: Dictionary }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-ink/10 bg-cream/95 p-3 backdrop-blur sm:hidden">
       <a
-        href={`#${sectionIds.contact}`}
+        href={`/${dict.locale}#${sectionIds.contact}`}
         className="flex flex-1 items-center justify-center rounded-full bg-lime px-4 py-3 text-sm font-semibold text-ink"
       >
         {dict.stickyCta.label}

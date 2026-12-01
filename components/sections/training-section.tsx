@@ -45,10 +45,10 @@ export function TrainingSection({ dict }: { dict: Dictionary }) {
 
         <Reveal delayMs={240}>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button href={`#${sectionIds.contact}`} variant="primary">
+            <Button href={`/${dict.locale}#${sectionIds.contact}`} variant="primary">
               {dict.training.ctaIndividual}
             </Button>
-            <Button href={`#${sectionIds.contact}`} variant="ghost-on-dark">
+            <Button href={`/${dict.locale}#${sectionIds.contact}`} variant="ghost-on-dark">
               {dict.training.ctaClubs}
             </Button>
           </div>

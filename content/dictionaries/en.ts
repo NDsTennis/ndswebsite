@@ -1,3 +1,4 @@
+import { datenschutz, impressum } from "../legal";
 import type { Dictionary } from "../types";
 
 export const en: Dictionary = {
@@ -127,13 +128,13 @@ export const en: Dictionary = {
       "Training, competition and shared moments on court — a glimpse into Andy's work with players of all levels.",
     items: [
       { src: "/images/nds/andy-portrait.jpg", alt: "Andy Dumitrescu on a tennis court" },
-      { src: "/images/nds/trophy-event.jpg", alt: "Andy Dumitrescu at a tennis event" },
-      { src: "/images/nds/backhand-action.jpg", alt: "Tennis player hitting a backhand" },
-      { src: "/images/nds/forehand-action.jpg", alt: "Tennis player serving on clay" },
+      { src: "/images/nds/trophy-event.jpg", alt: "Andy Dumitrescu at the Tennis Trophy 2024" },
+      { src: "/images/nds/backhand-action.jpg", alt: "Tennis player preparing a stroke on clay" },
+      { src: "/images/nds/forehand-action.jpg", alt: "Serve on a clay court" },
       { src: "/images/nds/group-camp.jpg", alt: "Tennis camp with young players" },
       { src: "/images/nds/junior-training.jpg", alt: "Junior tennis training on clay" },
       { src: "/images/nds/junior-trophy.jpg", alt: "Young tennis player holding a trophy" },
-      { src: "/images/nds/team-indoor.jpg", alt: "Tennis team indoors" },
+      { src: "/images/nds/team-indoor.jpg", alt: "Andy Dumitrescu with a junior team at an indoor tennis court" },
     ],
   },
   reviews: {
@@ -154,6 +155,8 @@ export const en: Dictionary = {
     formMessagePlaceholder: "Briefly share your experience training with Andy…",
     formSubmit: "Submit review",
     formPendingNotice: "New reviews are checked before they're published.",
+    formPrivacyPrefix: "By submitting you agree that your name and review may be published. See the ",
+    formPrivacyLinkLabel: "privacy policy",
     formSuccessHeading: "Thanks for your review!",
     formSuccessBody: "It will be published after a quick check.",
     formErrorBody: "Something went wrong. Please try again later.",
@@ -204,21 +207,52 @@ export const en: Dictionary = {
     rights: "All rights reserved.",
   },
   legal: {
-    impressum: {
-      title: "Legal notice",
-      intro: "Details per §5 TMG are coming soon.",
-      pendingNotice:
-        "This page will be updated once all legally required details (address, contact, VAT ID if applicable) are available.",
-    },
-    datenschutz: {
-      title: "Privacy policy",
-      intro: "The full privacy policy is coming soon.",
-      pendingNotice:
-        "This page will be completed once all data-processing details are finalized.",
-    },
+    impressum: impressum("en"),
+    datenschutz: datenschutz("en"),
   },
   stickyCta: {
     label: "Request training",
     whatsapp: "WhatsApp",
+  },
+  faq: {
+    eyebrow: "FAQ",
+    heading: "Frequently asked questions",
+    items: [
+      {
+        question: "Where does training take place?",
+        answer:
+          "At club venues in Cologne and Bonn. We agree on the right court after your enquiry – depending on where you live, your schedule and the format.",
+      },
+      {
+        question: "How much does a lesson cost?",
+        answer:
+          "There is intentionally no fixed price list. The price depends on format, group size, frequency and court costs. After your enquiry you receive a concrete, individual offer.",
+      },
+      {
+        question: "Who is the training for?",
+        answer:
+          "Children from about four, juniors, adults and seniors – from the very first stroke to tournament players. Every session is adapted to age, level and goals.",
+      },
+      {
+        question: "What happens in the first session?",
+        answer:
+          "First we look at your game: technique, movement and goals. That becomes a clear plan we work on from the very first session.",
+      },
+      {
+        question: "Is there training in winter?",
+        answer:
+          "Yes. In summer we train outdoors on clay, in winter indoors. There are also holiday camps and intensive training.",
+      },
+      {
+        question: "What should I bring?",
+        answer:
+          "Sports clothes, tennis shoes (for clay or indoor courts) and water.",
+      },
+      {
+        question: "Can clubs work with Andy?",
+        answer:
+          "Yes. For team training, junior programmes, camps or coaching support, simply choose “Club enquiry” in the form.",
+      },
+    ],
   },
 };

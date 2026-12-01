@@ -38,7 +38,8 @@ export function AnimatedStat({
       const start = performance.now();
       const duration = 950;
       const tick = (now: number) => {
-        const progress = Math.min((now - start) / duration, 1);
+        // rAF timestamps can predate `start`; clamp so the count never goes negative.
+        const progress = Math.min(Math.max((now - start) / duration, 0), 1);
         const eased = 1 - Math.pow(1 - progress, 4);
         const number = Math.round(target * eased).toLocaleString(
           locale === "de" ? "de-DE" : "en-US"

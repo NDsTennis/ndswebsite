@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/footer";
 import { Nav } from "@/components/layout/nav";
 import { StickyMobileCta } from "@/components/layout/sticky-mobile-cta";
-import { siteConfig } from "@/content/site";
+import { contactConfig, siteConfig, socialLinks } from "@/content/site";
 import { locales } from "@/content/types";
 import { getDictionary, hasLocale } from "@/lib/i18n/get-dictionary";
 import { fraunces, inter } from "@/lib/fonts";
@@ -23,7 +23,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!hasLocale(locale)) notFound();
   const dict = await getDictionary(locale);
 
-  const languages = Object.fromEntries(locales.map((l) => [l, `${siteConfig.siteUrl}/${l}`]));
+  const languages = {
+    ...Object.fromEntries(locales.map((l) => [l, `${siteConfig.siteUrl}/${l}`])),
+    "x-default": `${siteConfig.siteUrl}/de`,
+  };
 
   return {
     title: dict.meta.title,
@@ -62,12 +65,17 @@ export default async function LocaleLayout({ children, params }: Props) {
     "@context": "https://schema.org",
     "@type": "Person",
     name: siteConfig.publicName,
-    jobTitle: "Tennis Coach",
+    alternateName: siteConfig.legalName,
+    jobTitle: locale === "de" ? "Tennistrainer" : "Tennis coach",
     url: `${siteConfig.siteUrl}/${locale}`,
-    worksFor: {
-      "@type": "Organization",
-      name: siteConfig.brand,
-    },
+    email: contactConfig.email,
+    image: `${siteConfig.siteUrl}/images/nds/andy-portrait.jpg`,
+    areaServed: [
+      { "@type": "City", name: "Köln" },
+      { "@type": "City", name: "Bonn" },
+    ],
+    brand: { "@type": "Brand", name: siteConfig.brand },
+    ...(socialLinks.instagram ? { sameAs: [socialLinks.instagram] } : {}),
   };
 
   return (
