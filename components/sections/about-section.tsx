@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Container } from "@/components/ui/container";
 import { Photo } from "@/components/ui/photo-placeholder";
 import { Reveal } from "@/components/ui/reveal";
@@ -42,6 +43,33 @@ export function AboutSection({ dict }: { dict: Dictionary }) {
                     {paragraph}
                   </p>
                 ))}
+              </div>
+
+              <div className="flex flex-col gap-5">
+                <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-clay">
+                  {dict.about.proofHeading}
+                </h4>
+                <figure>
+                  <Image
+                    src="/images/nds/lk1-meldeliste-2019.jpg"
+                    alt={dict.about.proofLk1Alt}
+                    width={600}
+                    height={30}
+                    className="w-full max-w-xl rounded-md border border-ink/10"
+                  />
+                  <figcaption className="mt-2 max-w-xl text-sm text-ink/60">{dict.about.proofLk1Caption}</figcaption>
+                </figure>
+                <figure className="max-w-md">
+                  <Image
+                    src="/images/nds/turnier-sand.jpg"
+                    alt={dict.about.proofPhotoAlt}
+                    width={1351}
+                    height={1400}
+                    sizes="(min-width: 1024px) 28rem, 90vw"
+                    className="w-full rounded-2xl object-cover"
+                  />
+                  <figcaption className="mt-2 text-sm text-ink/60">{dict.about.proofPhotoCaption}</figcaption>
+                </figure>
               </div>
 
               <blockquote className="border-l-2 border-clay py-1 pl-6">

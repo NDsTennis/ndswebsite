@@ -33,6 +33,11 @@ export interface AboutDictionary {
   philosophyHeading: string;
   philosophyQuote: string;
   philosophyParagraphs: string[];
+  proofHeading: string;
+  proofLk1Caption: string;
+  proofLk1Alt: string;
+  proofPhotoAlt: string;
+  proofPhotoCaption: string;
   clubsHeading: string;
   clubsNote: string;
   photoPlaceholderLabel: string;

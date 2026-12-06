@@ -55,6 +55,11 @@ export const de: Dictionary = {
       "Sein Ansatz berücksichtigt Körpermechanik und kinematische Bewegungsketten, statt sich ausschließlich auf generische Technik-Cues zu verlassen. Klassische technische Anweisungen setzt er dort ein, wo sie sinnvoll sind.",
       "Das Training orientiert sich an modernen Prinzipien des heutigen Leistungstennis.",
     ],
+    proofHeading: "Belege",
+    proofLk1Caption: "Meldeliste Herren Regionalliga, Tennis-Verband Mittelrhein (Stand 12.03.2019): Andy an Position 4 mit LK 1.",
+    proofLk1Alt: "Ausschnitt der Meldeliste: Dumitrescu, Vlad Andreeas, LK1",
+    proofPhotoAlt: "Andy Dumitrescu bei einem Turnier auf einer Sandplatzanlage",
+    proofPhotoCaption: "Auf der Turnieranlage – im Austausch mit Profis und Trainerkollegen.",
     clubsHeading: "Stationen",
     clubsNote:
       "Andy war in verschiedenen Vereinen und Leistungszentren im Raum Köln/Bonn als Trainer tätig, unter anderem:",

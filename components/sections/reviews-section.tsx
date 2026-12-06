@@ -21,7 +21,7 @@ async function getApprovedReviews() {
         .select("id, display_name, rating, message, created_at")
         .eq("status", "approved")
         .order("created_at", { ascending: false })
-        .limit(6),
+        .limit(20),
     ]);
 
   if (ratingsError || recentError || !ratings) return null;

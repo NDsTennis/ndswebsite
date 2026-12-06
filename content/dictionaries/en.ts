@@ -55,6 +55,11 @@ export const en: Dictionary = {
       "His approach considers body mechanics and kinematic movement chains, rather than relying only on generic technical cues. He still uses conventional technical instruction where it's the right tool.",
       "Training is informed by modern principles found in today's high-performance tennis.",
     ],
+    proofHeading: "Evidence",
+    proofLk1Caption: "Men's Regionalliga team list, Tennis-Verband Mittelrhein (as of 12 March 2019): Andy at position 4 with LK 1.",
+    proofLk1Alt: "Excerpt of the team list: Dumitrescu, Vlad Andreeas, LK1",
+    proofPhotoAlt: "Andy Dumitrescu at a tournament on a clay court venue",
+    proofPhotoCaption: "At the tournament venue – exchanging with professionals and fellow coaches.",
     clubsHeading: "Career stations",
     clubsNote:
       "Andy has coached at various clubs and performance centres in the Cologne/Bonn area, including:",
