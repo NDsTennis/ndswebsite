@@ -110,12 +110,6 @@ html {
   outline-offset: 3px;
 }
 
-.gallery-photo > div {
-  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 500ms ease;
-}
-
-.gallery-focus:hover > div { transform: scale(1.01); }
-
 .ball-flight {
   position: relative;
   margin: -1rem 0 2rem;

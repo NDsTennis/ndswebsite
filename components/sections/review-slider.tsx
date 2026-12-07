@@ -39,24 +39,18 @@ export function ReviewSlider({
       </figure>
 
       <div className="mt-5 flex items-center justify-between gap-4">
-        <div className="flex gap-2">
+        <div className="flex shrink-0 gap-2">
           <button type="button" onClick={() => move(-1)} aria-label={previousLabel} className="review-control">←</button>
           <button type="button" onClick={() => move(1)} aria-label={nextLabel} className="review-control">→</button>
         </div>
-        <span className="text-xs tabular-nums text-ink/55" aria-live="polite">
+        <span className="shrink-0 whitespace-nowrap text-xs tabular-nums text-ink/55" aria-live="polite">
           {positionLabel(index + 1)}
         </span>
-        <div className="flex gap-2" aria-label={locale === "de" ? "Bewertung auswählen" : "Choose a review"}>
-          {reviews.map((item, dotIndex) => (
-            <button
-              type="button"
-              key={item.id}
-              aria-label={positionLabel(dotIndex + 1)}
-              aria-current={dotIndex === index ? "true" : undefined}
-              onClick={() => setIndex(dotIndex)}
-              className={`h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green ${dotIndex === index ? "w-7 bg-green" : "w-2 bg-ink/20 hover:bg-ink/40"}`}
-            />
-          ))}
+        <div className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-ink/10" aria-hidden="true">
+          <div
+            className="h-full rounded-full bg-green transition-[width] duration-300"
+            style={{ width: `${((index + 1) / reviews.length) * 100}%` }}
+          />
         </div>
       </div>
     </div>

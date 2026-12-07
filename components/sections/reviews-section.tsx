@@ -50,7 +50,7 @@ export async function ReviewsSection({ dict }: { dict: Dictionary }) {
     <section id={sectionIds.reviews} className="scroll-mt-20 bg-cream py-20 sm:py-28">
       <Container>
         <div className="grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <div>
+          <div className="min-w-0">
             <Reveal>
               <SectionHeading eyebrow={dict.reviews.eyebrow} heading={dict.reviews.heading} />
             </Reveal>
@@ -88,7 +88,7 @@ export async function ReviewsSection({ dict }: { dict: Dictionary }) {
             )}
           </div>
 
-          <Reveal delayMs={80}>
+          <Reveal delayMs={80} className="min-w-0">
             <ReviewForm dict={dict} locale={dict.locale} />
           </Reveal>
         </div>

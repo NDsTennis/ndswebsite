@@ -8,6 +8,7 @@ interface PhotoProps {
   tone?: "light" | "dark";
   className?: string;
   preload?: boolean;
+  sizes?: string;
 }
 
 const aspectClass: Record<NonNullable<PhotoProps["aspect"]>, string> = {
@@ -29,11 +30,12 @@ export function Photo({
   tone = "light",
   className = "",
   preload,
+  sizes = "(min-width: 1024px) 40vw, 90vw",
 }: PhotoProps) {
   if (src) {
     return (
       <div className={`relative overflow-hidden rounded-2xl ${aspectClass[aspect]} ${className}`}>
-        <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" preload={preload} />
+        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" preload={preload} />
       </div>
     );
   }
